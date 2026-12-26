@@ -1,0 +1,14 @@
+{
+  "name": "jurascii",
+  "version": "1.0.0",
+  "description": "A prehistoric world for your terminal: asciiquarium, but with dinosaurs.",
+  "type": "module",
+  "private": true,
+  "bin": { "jurascii": "bin/jurascii.js" },
+  "files": ["bin", "src"],
+  "scripts": {
+    "start": "node bin/jurascii.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}
