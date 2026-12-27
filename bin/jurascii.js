@@ -1,25 +1,31 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs';
+import { Intro } from '../src/intro.js';
 import { Scene } from '../src/scene.js';
 import { Screen } from '../src/screen.js';
 
-const HELP = `jurascii - a prehistoric world for your terminal
+const HELP = `Jurascii Park - a prehistoric world for your terminal
 
 Usage: jurascii [options]
 
 Options:
+  --no-intro      go straight to the dinosaurs
   -h, --help      show this help
   -v, --version   show the version
 
 Keys:
   q   quit (Ctrl+C and Esc work too)
   p   pause / resume
-  r   redraw with a brand new world`;
+  r   redraw with a brand new world
+
+During the intro, any key but the quit keys skips to the world.`;
 
 const FPS = 20;
 const { stdin, stdout } = process;
 
-const [arg] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const showIntro = !args.includes('--no-intro');
+const arg = args.find((a) => a !== '--no-intro');
 if (arg === '-h' || arg === '--help') {
   console.log(HELP);
 } else if (arg === '-v' || arg === '--version') {
@@ -38,6 +44,7 @@ function run() {
   const size = () => [stdout.columns || 80, stdout.rows || 24];
   const screen = new Screen(...size());
   const scene = new Scene(...size());
+  let intro = showIntro ? new Intro() : null;
   let paused = false;
   let last = Date.now();
 
@@ -59,6 +66,10 @@ function run() {
   stdin.setEncoding('utf8');
   stdin.on('data', (key) => {
     if (['q', 'Q', '\x03', '\x1b'].includes(key)) process.exit(0);
+    if (intro) {
+      intro = null;
+      return;
+    }
     if (key === 'p' || key === 'P') paused = !paused;
     if (key === 'r' || key === 'R') restart();
   });
@@ -69,8 +80,12 @@ function run() {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (stdout.writableNeedDrain) return; // slow terminal: let it catch up
-    if (!paused) scene.update(dt);
+    intro?.update(dt);
+    if (intro?.done) intro = null;
+    // The world waits behind the gates until they start to open.
+    if (!paused && (!intro || intro.opening)) scene.update(dt);
     scene.draw(screen);
+    intro?.draw(screen);
     const frame = screen.flush();
     if (frame) stdout.write(frame);
   }, 1000 / FPS);

@@ -313,10 +313,10 @@ export const METEOR = sprite(String.raw`
 `, { color: ORANGE, paint: { '@': YELLOW } });
 
 export const SPLAT = sprite([
-  '\n   .\n  ***\n   \'',
-  '\n  ",*;\n "*,**\n  *"~\'',
-  ' , ; "\n" *~* ,\n , ** ;\n  \' " .',
-  ' .   "\n   \' ,\n ,    .\n  .  \'',
+  '\n\n  >#<',
+  '\n \\ | /\n -=#=-\n / | \\',
+  '\\  :  /\n  o # o\n-- # --\n  o # o\n/  :  \\',
+  'o  .  o\n\n.     .\n\no  .  o',
 ], { color: RED });
 
 export const PUFF = sprite(['.', 'o', 'O', '.'], { color: 180 });

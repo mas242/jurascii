@@ -1,4 +1,4 @@
-# jurascii
+# Jurascii Park
 
 A prehistoric world for your terminal. Like
 [asciiquarium](https://robobunny.com/projects/asciiquarium/html/), but with dinosaurs.
@@ -18,9 +18,13 @@ A prehistoric world for your terminal. Like
            /  /\  \_
 ```
 
+It opens with a "Welcome to... JURASCII PARK!" intro. Press any key to skip it,
+or run `jurascii --no-intro` to never see it.
+
 ## Install
 
-You need [Node.js](https://nodejs.org) 18 or newer. It runs on Windows, macOS and Linux,
+You need [Node.js](https://nodejs.org) 18 or newer. The package and the command are both called
+`jurascii`. It runs on Windows, macOS and Linux,
 in any terminal with 256 colours, and has no other dependencies.
 
 ```
@@ -48,7 +52,7 @@ To run it from a copy of the code: `npm start`.
 
 ## Who lives here
 
-| asciiquarium | jurascii |
+| asciiquarium | Jurascii Park |
 | --- | --- |
 | fish | eight kinds of small dino, in random colours |
 | bubbles | dust puffs |
@@ -70,3 +74,14 @@ The big visitors turn up one at a time, in random order.
 
 `npm test` runs the tests. The artwork is all in `src/sprites.js`: draw creatures facing
 right, and the left-facing versions are made for you.
+
+## License
+
+[MIT](LICENSE).
+
+## Disclaimer
+
+This is an unofficial, non-commercial fan project and a parody. It is not affiliated with,
+endorsed by or sponsored by Universal Studios, Amblin Entertainment or anyone else involved
+with *Jurassic Park* or *Jurassic World*. It contains no artwork, logos, audio or footage
+from those films. All trademarks belong to their respective owners.

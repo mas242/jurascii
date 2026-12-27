@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { Intro } from '../src/intro.js';
 import { Scene, SPECIALS } from '../src/scene.js';
 import { Screen } from '../src/screen.js';
 import * as art from '../src/sprites.js';
@@ -61,6 +62,26 @@ test('left-facing art is a mirror image', () => {
   const chars = (row) => row.map((c) => c?.char ?? ' ').join('');
   assert.equal(chars(art.BABY.right[0][1]), ' ._/o>');
   assert.equal(chars(art.BABY.left[0][1]), '<o\\_. ');
+});
+
+test('the intro welcomes you, then opens onto the world', () => {
+  for (const [w, h] of [[80, 24], [200, 60], [30, 10], [1, 1]]) {
+    const intro = new Intro();
+    const screen = new Screen(w, h);
+    let seen = '';
+    for (let t = 0; !intro.done; t += STEP) {
+      assert.ok(t < 10, 'the intro ends');
+      screen.chars.fill('.');
+      intro.draw(screen);
+      seen += screen.toString();
+      intro.update(STEP);
+    }
+    if (w >= 30) assert.ok(seen.includes('Welcome to...'));
+    if (w === 30) assert.ok(seen.includes('JURASCII PARK!'));
+    screen.chars.fill('.');
+    intro.draw(screen);
+    assert.ok(screen.chars.every((c) => c === '.'), 'the gates are fully open');
+  }
 });
 
 test('flush sends only what changed, in colour', () => {
