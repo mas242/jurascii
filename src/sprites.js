@@ -319,6 +319,5 @@ export const SPLAT = sprite([
   'o  .  o\n\n.     .\n\no  .  o',
 ], { color: RED });
 
-export const PUFF = sprite(['.', 'o', 'O', '.'], { color: 180 });
 export const SMOKE = sprite(['o', 'O', '()', '( )', '. .'], { color: GREY });
 export const LAVA = ['*', 'o', '.'].map((c) => sprite(c));

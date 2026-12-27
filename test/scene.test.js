@@ -77,7 +77,7 @@ test('the intro welcomes you, then opens onto the world', () => {
       intro.update(STEP);
     }
     if (w >= 30) assert.ok(seen.includes('Welcome to...'));
-    if (w === 30) assert.ok(seen.includes('JURASCII PARK!'));
+    if (w === 30) assert.ok(seen.includes('JURASCII PARK'));
     screen.chars.fill('.');
     intro.draw(screen);
     assert.ok(screen.chars.every((c) => c === '.'), 'the gates are fully open');

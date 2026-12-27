@@ -20,13 +20,12 @@ const FONT = {
   I: ['##', '##', '##', '##', '##'],
   P: ['#### ', '#  ##', '#### ', '#    ', '#    '],
   K: ['#  ##', '# ## ', '###  ', '# ## ', '#  ##'],
-  '!': ['##', '##', '##', '  ', '##'],
 };
 
 const banner = (word) => [0, 1, 2, 3, 4].map((row) => [...word].map((c) => FONT[c][row]).join('  '));
 
-const BIG_NAME = [...banner('JURASCII'), '', ...banner('PARK!')];
-const SMALL_NAME = ['JURASCII PARK!'];
+const BIG_NAME = [...banner('JURASCII'), '', ...banner('PARK')];
+const SMALL_NAME = ['JURASCII PARK'];
 
 export class Intro {
   constructor() {

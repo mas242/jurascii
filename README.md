@@ -18,7 +18,7 @@ A prehistoric world for your terminal. Like
            /  /\  \_
 ```
 
-It opens with a "Welcome to... JURASCII PARK!" intro. Press any key to skip it,
+It opens with a "Welcome to... JURASCII PARK" intro. Press any key to skip it,
 or run `jurascii --no-intro` to never see it.
 
 ## Install
@@ -53,7 +53,6 @@ To run it from a copy of the code: `npm start`.
 | asciiquarium | Jurascii Park |
 | --- | --- |
 | fish | eight kinds of small dino, in random colours |
-| bubbles | dust puffs |
 | seaweed | swaying ferns and palms |
 | castle | a smoking volcano that sometimes erupts |
 | water line | a lake on the horizon |

@@ -77,18 +77,7 @@ export class Scene {
       kind: 'small',
       speed: rand(3, 11),
       onScreen,
-      update: (self, dt) => {
-        if (!self.caught && Math.random() < dt * 0.3) this.addPuff(self);
-      },
       onDeath: () => this.addSmallDino(),
-    });
-  }
-
-  addPuff(walker) {
-    this.add({
-      sprite: art.PUFF, animate: 3, life: 1.3, vy: -0.8,
-      x: walker.dir === 'right' ? walker.x + 2 : walker.x + walker.sprite.width - 3,
-      y: walker.foot, z: walker.z + 0.1,
     });
   }
 
