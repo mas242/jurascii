@@ -1,15 +1,25 @@
 {
   "name": "jurascii",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Jurascii Park: a prehistoric world for your terminal, like asciiquarium, but with dinosaurs.",
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/mas242/jurascii.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mas242/jurascii.git"
+  },
   "type": "module",
-  "bin": { "jurascii": "bin/jurascii.js" },
-  "files": ["bin", "src"],
+  "bin": {
+    "jurascii": "bin/jurascii.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
   "scripts": {
     "start": "node bin/jurascii.js",
     "test": "node --test"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
