@@ -77,7 +77,7 @@ test('the intro welcomes you, then opens onto the world', () => {
       intro.update(STEP);
     }
     if (w >= 30) assert.ok(seen.includes('Welcome to...'));
-    assert.equal(seen.includes('Developed by Andelin Software'), w >= 80, 'credit shows when it fits');
+    assert.equal(seen.includes('by Andelin Software'), w >= 30, 'credit shows when it fits');
     if (w === 30) assert.ok(seen.includes('JURASCII PARK'));
     screen.chars.fill('.');
     intro.draw(screen);

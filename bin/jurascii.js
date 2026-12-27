@@ -46,7 +46,7 @@ function run() {
   const scene = new Scene(...size());
   let intro = showIntro ? new Intro() : null;
   let paused = false;
-  let last = Date.now();
+  let last = performance.now(); // a steady timer: the time of day can jump backwards
 
   // Alternate screen, hidden cursor, no line wrap; all undone on the way out.
   stdout.write('\x1b[?1049h\x1b[?25l\x1b[?7l\x1b[2J');
@@ -76,7 +76,7 @@ function run() {
   stdout.on('resize', restart);
 
   setInterval(() => {
-    const now = Date.now();
+    const now = performance.now();
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (stdout.writableNeedDrain) return; // slow terminal: let it catch up

@@ -5,7 +5,7 @@ import { ORANGE, WHITE, YELLOW } from './sprites.js';
 const WOOD = 94;
 
 const WELCOME = 'Welcome to...';
-const CREDIT = 'Developed by Andelin Software';
+const CREDIT = 'by Andelin Software';
 const TYPING_SPEED = 9; // characters a second
 const NAME_AT = WELCOME.length / TYPING_SPEED + 0.5;
 const OPEN_AT = NAME_AT + 1.4;
