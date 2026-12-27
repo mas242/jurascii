@@ -7,6 +7,12 @@ const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const HIDES = [40, 46, 71, 76, 79, 44, 39, 75, 99, 135, 170, 203, 209, 214, 220, 180];
 const ACCENTS = [196, 202, 208, 220, 226, 118, 51, 45, 201, 213, 141, 229];
 const LEAVES = [22, 28, 34, 40, 64, 70];
+// The beach, from the water's edge down to the grass.
+const BEACH = [
+  { pattern: "_.-'-._..--.__.-''-.__.--._", color: 223 },
+  { pattern: ".:. .::. :.. .:.:. ..: .::. . :.", color: 180 },
+  { pattern: "'-.__.--''-._.-'--.__..-''--._.-", color: 137 },
+];
 const LAVA_COLORS = [196, 202, 208, 214, 226];
 
 // How far apart (in rows) two walkers can stand and still touch.
@@ -27,9 +33,11 @@ export class Scene {
     this.eruptionIn = rand(8, 20);
     this.eruptionLeft = 0;
 
-    // Sky on top, a lake at the horizon, then the plain where everyone walks.
+    // Sky on top, a lake at the horizon, a beach, then the plain where everyone walks.
     this.lakeTop = Math.max(8, Math.floor(height * 0.36));
-    this.groundTop = this.lakeTop + 3;
+    this.beachTop = this.lakeTop + 3;
+    this.beach = height >= 20 ? BEACH : BEACH.slice(0, 1);
+    this.groundTop = this.beachTop + this.beach.length - 1; // walkers stay below this row
 
     this.addScenery();
     const plain = Math.max(1, height - this.groundTop) * width;
@@ -95,7 +103,7 @@ export class Scene {
     for (let i = 0; i < Math.max(1, Math.round(width / 50)); i++) this.addCloud(true);
 
     this.pebbles = [];
-    for (let y = this.groundTop; y < height; y++) {
+    for (let y = this.groundTop + 1; y < height; y++) {
       for (let x = 0; x < width; x++) {
         if (Math.random() < 0.035) {
           this.pebbles.push({ x, y, char: pick(['.', ',', '"', "'", '_']), color: pick([22, 58, 64, 94, 101]) });
@@ -212,6 +220,11 @@ export class Scene {
   draw(screen) {
     screen.clear();
     for (const p of this.pebbles) screen.set(p.x, p.y, p.char, p.color);
+    this.beach.forEach(({ pattern, color }, row) => {
+      for (let x = 0; x < this.width; x++) {
+        screen.set(x, this.beachTop + row, pattern[x % pattern.length], color);
+      }
+    });
     const layers = [...this.entities, ...[0, 1, 2].map((row) => ({ z: 4 + row, row }))];
     layers.sort((a, b) => a.z - b.z);
     for (const layer of layers) {
