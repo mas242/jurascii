@@ -5,6 +5,7 @@ import { ORANGE, WHITE, YELLOW } from './sprites.js';
 const WOOD = 94;
 
 const WELCOME = 'Welcome to...';
+const CREDIT = 'Developed by Andelin Software';
 const TYPING_SPEED = 9; // characters a second
 const NAME_AT = WELCOME.length / TYPING_SPEED + 0.5;
 const OPEN_AT = NAME_AT + 1.4;
@@ -77,6 +78,10 @@ export class Intro {
     write(WELCOME, top, WHITE, Math.floor(this.time * TYPING_SPEED));
     if (this.time >= NAME_AT) {
       name.forEach((line, i) => write(line, top + 2 + i, i < 6 && fits ? ORANGE : YELLOW));
+
+      // A credit under the title, if there is room for it.
+      const creditRow = top + name.length + 4;
+      if (width >= CREDIT.length + 4 && creditRow < height - 1) write(CREDIT, creditRow, WHITE);
     }
   }
 }

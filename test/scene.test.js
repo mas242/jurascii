@@ -77,10 +77,25 @@ test('the intro welcomes you, then opens onto the world', () => {
       intro.update(STEP);
     }
     if (w >= 30) assert.ok(seen.includes('Welcome to...'));
+    assert.equal(seen.includes('Developed by Andelin Software'), w >= 80, 'credit shows when it fits');
     if (w === 30) assert.ok(seen.includes('JURASCII PARK'));
     screen.chars.fill('.');
     intro.draw(screen);
     assert.ok(screen.chars.every((c) => c === '.'), 'the gates are fully open');
+  }
+});
+
+test('creatures keep their heads still between frames, so they never jerk backwards', () => {
+  const creatures = {
+    TREX: art.TREX, BRACHIOSAURUS: art.BRACHIOSAURUS, PLESIOSAUR: art.PLESIOSAUR, MOTHER: art.MOTHER,
+    BABY: art.BABY, PTEROSAUR: art.PTEROSAUR, GIANT_PTEROSAUR: art.GIANT_PTEROSAUR,
+    ...art.SMALL_DINOS,
+  };
+  for (const [name, sprite] of Object.entries(creatures)) {
+    for (const dir of ['left', 'right']) {
+      const eyes = sprite[dir].map((frame) => frame.flatMap((row) => row.flatMap((c, x) => (c?.key === 'o' ? [x] : []))).join());
+      assert.equal(new Set(eyes).size, 1, `${name} facing ${dir}: ${eyes}`);
+    }
   }
 });
 

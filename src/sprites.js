@@ -185,19 +185,29 @@ export const BRACHIOSAURUS = sprite(String.raw`
   paint: { ...EYE, ':': 'accent' },
 });
 
-export const PLESIOSAUR = sprite([String.raw`
+// The neck stretches up and dips while the humps ripple. Nothing shifts sideways
+// between frames, or it would seem to jerk backwards as it swims.
+const NECK_LOW = String.raw`
+
                        ____
                       / o  \_
                      |  .vvv'
-     ___     ___     |  |
- .__/ : \___/ : \___/   |
-`, String.raw`
-                        ____
-                       / o  \_
-                      |  .vvv'
-       ___     ___    /  /
- .____/ : \___/ : \__/  |
-`], { paint: { ...EYE, v: WHITE, ':': 'accent' } });
+`;
+const NECK_HIGH = String.raw`
+                       ____
+                      / o  \_
+                     |  .vvv'
+                     |  |
+`;
+const BACK_HUMP = String.raw`     ___             |  |
+ .__/ : \___.-:-.___/   |`;
+const BOTH_HUMPS = String.raw`     ___     ___     |  |
+ .__/ : \___/ : \___/   |`;
+const FRONT_HUMP = String.raw`             ___     |  |
+ .__.-:-.___/ : \___/   |`;
+export const PLESIOSAUR = sprite([
+  NECK_LOW + BACK_HUMP, NECK_LOW + BOTH_HUMPS, NECK_HIGH + FRONT_HUMP, NECK_HIGH + BOTH_HUMPS,
+], { paint: { ...EYE, v: WHITE, ':': 'accent' } });
 
 export const MOTHER = sprite(String.raw`
                    _____

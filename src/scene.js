@@ -287,7 +287,7 @@ export const SPECIALS = {
   // Swims along the lake, half hidden by the waves.
   plesiosaur(scene) {
     scene.addWalker(art.PLESIOSAUR, {
-      special: true, speed: 6, foot: scene.lakeTop, z: 4.5, animate: 1.5,
+      special: true, speed: 6, foot: scene.lakeTop, z: 4.5, animate: 2.5,
     });
   },
 
