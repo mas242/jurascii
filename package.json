@@ -5,7 +5,6 @@
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/mas242/jurascii.git" },
   "type": "module",
-  "private": true,
   "bin": { "jurascii": "bin/jurascii.js" },
   "files": ["bin", "src"],
   "scripts": {

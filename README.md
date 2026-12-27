@@ -28,16 +28,14 @@ You need [Node.js](https://nodejs.org) 18 or newer. The package and the command 
 in any terminal with 256 colours, and has no other dependencies.
 
 ```
-npm install -g git+https://github.com/mas242/jurascii.git
+npm install -g jurascii
 jurascii
 ```
 
-This repo is private, so that command only works for people who have been invited to it
-(and who have git set up with their GitHub login). To share it with anyone else, run
-`npm pack` here and send them the `.tgz` file it makes. They install it with:
+To try it without installing: `npx jurascii`. To update to the newest version:
 
 ```
-npm install -g ./jurascii-1.0.0.tgz
+npm install -g jurascii@latest
 ```
 
 To run it from a copy of the code: `npm start`.
