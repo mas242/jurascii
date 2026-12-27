@@ -38,6 +38,13 @@ To try it without installing: `npx jurascii`. To update to the newest version:
 npm install -g jurascii@latest
 ```
 
+On macOS or Linux you can use [Homebrew](https://brew.sh) instead, which installs Node.js
+for you:
+
+```
+brew install mas242/tap/jurascii
+```
+
 To run it from a copy of the code: `npm start`.
 
 ## Keys
